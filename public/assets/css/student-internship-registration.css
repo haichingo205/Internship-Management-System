@@ -1,0 +1,19 @@
+/* Page-specific enhancements; layout and design tokens come from Master Layout/app.css. */
+.registration-period-card,
+.registration-job-card { min-width: 0; transition: border-color 120ms ease, background-color 120ms ease; }
+.registration-period-card strong,
+.registration-job-card span { overflow-wrap: anywhere; }
+.registration-review-row { display:flex; justify-content:space-between; gap:1rem; padding:.85rem 1rem; }
+.registration-review-row > span { color:#7A7A7A; font-size:.875rem; flex:0 0 34%; }
+.registration-review-row > strong { text-align:right; font-size:.9rem; font-weight:600; overflow-wrap:anywhere; }
+.reg-step-btn[aria-selected="true"] { border-color:#0066CC; background:rgba(0,102,204,.08); color:#0066CC; }
+.reg-step-btn[aria-selected="false"] { border-color:#E0E0E0; background:#fff; color:#7A7A7A; }
+.registration-job-group[hidden],
+.reg-panel[hidden],
+#reg-footer-actions[hidden] { display:none !important; }
+#confirm-submit-dialog::backdrop { background:rgba(29,29,31,.42); }
+@media (max-width:640px) {
+  .registration-review-row { flex-direction:column; gap:.25rem; }
+  .registration-review-row > span { flex-basis:auto; }
+  .registration-review-row > strong { text-align:left; }
+}

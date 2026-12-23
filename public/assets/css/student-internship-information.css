@@ -1,0 +1,72 @@
+/* Styles scoped to the Student Internship Information module. */
+.internship-info-page{display:flex;flex-direction:column;gap:24px;min-width:0;color:#1d1d1f}
+.ii-page-heading{display:flex;align-items:flex-end;justify-content:space-between;gap:20px;flex-wrap:wrap}
+.ii-eyebrow{font-size:11px;font-weight:700;letter-spacing:.11em;color:#7a7a7a;margin-bottom:9px}
+.ii-page-heading h1{font-size:clamp(26px,3vw,34px);line-height:1.2;font-weight:650;letter-spacing:-.035em;margin:0}
+.ii-page-heading p{margin:9px 0 0;color:#707078;font-size:14px}
+.ii-student-chip{display:flex;align-items:center;gap:10px;padding:10px 14px;border:1px solid #e5e7eb;border-radius:14px;background:#fff}
+.ii-student-chip>.material-symbols-outlined{color:#0066cc;font-size:23px}
+.ii-student-chip strong,.ii-student-chip small{display:block}
+.ii-student-chip strong{font-size:13px;font-weight:650}
+.ii-student-chip small{font-size:11px;color:#777;margin-top:2px}
+.ii-assignment{display:flex;flex-direction:column;gap:18px}
+.ii-hero{display:flex;align-items:center;justify-content:space-between;gap:20px;flex-wrap:wrap;padding:26px 28px;border-radius:20px;background:linear-gradient(120deg,#f2f7ff 0%,#fff 78%);border:1px solid #dce9fa}
+.ii-hero-main{min-width:0}
+.ii-status{display:inline-flex;align-items:center;gap:6px;padding:6px 10px;border-radius:999px;font-size:12px;font-weight:650}
+.ii-status .material-symbols-outlined{font-size:16px}
+.ii-status.is-success{background:#e6f6eb;color:#126b35}
+.ii-status.is-info{background:#e8f1ff;color:#075db5}
+.ii-status.is-complete{background:#edf0ff;color:#3449a3}
+.ii-status.is-muted{background:#f1f2f4;color:#5d6068}
+.ii-hero h2{font-size:23px;line-height:1.3;letter-spacing:-.025em;font-weight:650;margin:13px 0 5px}
+.ii-hero p{font-size:14px;color:#565b65;margin:0}
+.ii-dot{padding:0 5px;color:#a0a3aa}
+.ii-period-line{display:flex;align-items:center;gap:7px;flex-wrap:wrap;color:#626873;font-size:13px;margin-top:13px}
+.ii-period-line .material-symbols-outlined{font-size:17px;color:#0066cc}
+.ii-button{display:inline-flex;align-items:center;justify-content:center;gap:8px;padding:11px 15px;border-radius:11px;font-size:13px;font-weight:650;text-decoration:none;transition:background .15s ease,transform .15s ease;white-space:nowrap}
+.ii-button:hover{transform:translateY(-1px)}
+.ii-button .material-symbols-outlined{font-size:18px}
+.ii-button-primary{background:#0066cc;color:#fff}
+.ii-button-primary:hover{background:#0058b8;color:#fff}
+.ii-button-secondary{background:#fff;border:1px solid #dce1e8;color:#1d1d1f}
+.ii-button-secondary:hover{background:#f7f9fc}
+.ii-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}
+.ii-card{background:#fff;border:1px solid #e8e9ed;border-radius:17px;padding:21px;min-width:0;box-shadow:0 2px 8px rgba(20,35,60,.025)}
+.ii-card-heading{display:flex;align-items:center;gap:11px;margin-bottom:19px}
+.ii-card-heading h3{font-size:15px;line-height:1.35;font-weight:650;margin:0}
+.ii-card-heading p{font-size:11px;color:#858791;margin:4px 0 0}
+.ii-card-icon{width:38px;height:38px;display:grid;place-items:center;border-radius:12px;background:#eaf2ff;color:#0066cc;flex:0 0 auto}
+.ii-card-icon .material-symbols-outlined{font-size:20px}
+.ii-icon-purple{background:#f1edff;color:#7050bd}
+.ii-icon-blue{background:#eaf2ff;color:#0066cc}
+.ii-icon-orange{background:#fff2e8;color:#b85c13}
+.ii-detail-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:17px 20px;margin:0}
+.ii-detail-grid>div{min-width:0}
+.ii-detail-grid dt{font-size:11px;color:#858791;margin-bottom:5px}
+.ii-detail-grid dd{font-size:13px;line-height:1.5;font-weight:600;margin:0;overflow-wrap:anywhere}
+.ii-detail-grid .ii-detail-wide{grid-column:1/-1}
+.ii-detail-wide small{display:block;font-size:10px;color:#92949b;line-height:1.5;margin-top:5px}
+.ii-mono{font-family:ui-monospace,SFMono-Regular,Menlo,monospace;color:#555d69}
+.ii-requirements{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:12px}
+.ii-requirements li{display:flex;align-items:flex-start;gap:9px;font-size:12px;line-height:1.6;color:#444a55}
+.ii-requirements .material-symbols-outlined{font-size:17px;color:#16834b;flex:0 0 auto;margin-top:1px}
+.ii-note{font-size:10px;line-height:1.55;color:#858791;background:#f7f8fa;border-radius:9px;padding:9px 10px;margin:15px 0 0}
+.ii-muted-box{padding:12px;background:#f7f8fa;border-radius:10px;color:#777b84;font-size:12px;line-height:1.6;margin:0}
+.ii-contact-name{font-size:15px;font-weight:650;margin:0 0 5px}
+.ii-contact-subtitle{font-size:11px;color:#7b7e87;line-height:1.5;margin-bottom:13px}
+.ii-contact-link{display:flex;align-items:center;gap:8px;font-size:12px;color:#075db5;text-decoration:none;margin-top:10px;overflow-wrap:anywhere}
+.ii-contact-link:hover{text-decoration:underline}
+.ii-contact-link .material-symbols-outlined{font-size:17px;flex:0 0 auto}
+.ii-footer-meta{display:flex;align-items:center;gap:8px;flex-wrap:wrap;color:#8a8d95;font-size:10px;padding:0 3px}
+.ii-footer-meta strong{font-weight:650;color:#606570}
+.ii-support-notice{display:flex;align-items:flex-start;gap:12px;padding:16px 18px;background:#f5f8fc;border:1px solid #e5edf8;border-radius:14px;color:#5c6675}
+.ii-support-notice>.material-symbols-outlined{font-size:20px;color:#3976bd;flex:0 0 auto}
+.ii-support-notice strong{font-size:12px;color:#3f4d60}
+.ii-support-notice p{font-size:11px;line-height:1.6;margin:4px 0 0}
+.ii-empty-state{background:#fff;border:1px solid #e8e9ed;border-radius:20px;padding:48px 24px;text-align:center;display:flex;align-items:center;flex-direction:column}
+.ii-empty-icon{width:58px;height:58px;border-radius:18px;background:#eef4ff;color:#1268c5;display:grid;place-items:center}
+.ii-empty-icon .material-symbols-outlined{font-size:29px}
+.ii-empty-state h2{font-size:19px;font-weight:650;margin:18px 0 7px}
+.ii-empty-state p{max-width:650px;font-size:13px;line-height:1.7;color:#777b84;margin:0 0 20px}
+@media(max-width:800px){.ii-grid{grid-template-columns:1fr}.ii-hero{padding:22px}.ii-card{padding:18px}}
+@media(max-width:520px){.ii-page-heading{align-items:flex-start}.ii-student-chip{width:100%}.ii-hero{padding:18px}.ii-hero h2{font-size:20px}.ii-button{width:100%}.ii-detail-grid{grid-template-columns:1fr;gap:13px}.ii-detail-grid .ii-detail-wide{grid-column:auto}.ii-card{padding:16px}.ii-empty-state{padding:34px 18px}}

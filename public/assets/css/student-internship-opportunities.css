@@ -1,0 +1,23 @@
+/* Styles scoped to Internship Opportunities views. */
+.opportunity-card {
+  min-width: 0;
+  transition: border-color 120ms ease-out, box-shadow 120ms ease-out, transform 120ms ease-out;
+}
+.opportunity-card:hover {
+  border-color: #b8cbe0;
+  box-shadow: 0 8px 24px rgba(29, 29, 31, 0.06);
+}
+.opportunity-card a:focus-visible,
+.opportunity-card button:focus-visible {
+  outline: 2px solid #0066CC;
+  outline-offset: 3px;
+}
+.line-clamp-2 {
+  display: -webkit-box;
+  -webkit-line-clamp: 2;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+}
+@media (prefers-reduced-motion: reduce) {
+  .opportunity-card { transition: none; }
+}

@@ -1,0 +1,101 @@
+/* Student internship progress page — scoped styles only */
+.ip-page{display:flex;flex-direction:column;gap:22px;color:#1d1d1f}
+.ip-heading{display:flex;align-items:flex-end;justify-content:space-between;gap:18px}
+.ip-heading h1{font-size:30px;line-height:1.2;font-weight:650;letter-spacing:-.7px;margin:5px 0 7px}
+.ip-heading p{color:#737780;font-size:14px;line-height:1.6;margin:0;max-width:720px}
+.ip-eyebrow,.ip-section-kicker{font-size:11px;font-weight:700;letter-spacing:.11em;color:#6b7280}
+.ip-heading-actions{display:flex;gap:9px;flex-wrap:wrap}
+.ip-button{display:inline-flex;align-items:center;justify-content:center;gap:8px;border-radius:11px;padding:10px 14px;font-size:13px;font-weight:650;text-decoration:none;transition:background .15s,border-color .15s}
+.ip-button .material-symbols-outlined{font-size:18px}
+.ip-button-primary{background:#0066cc;color:#fff}
+.ip-button-primary:hover{background:#0057b8}
+.ip-button-light{background:#fff;color:#263445;border:1px solid #e1e5eb}
+.ip-button-light:hover{background:#f7f9fc}
+.ip-assignment{display:flex;flex-direction:column;gap:16px}
+.ip-overview-card,.ip-card,.ip-empty{background:#fff;border:1px solid #e6e8ed;border-radius:18px;box-shadow:0 2px 8px rgba(25,40,60,.025)}
+.ip-overview-card{padding:23px}
+.ip-overview-top{display:flex;align-items:flex-start;justify-content:space-between;gap:15px;padding-bottom:19px;border-bottom:1px solid #edf0f3}
+.ip-overview-top h2{font-size:22px;font-weight:650;letter-spacing:-.4px;margin:7px 0 6px}
+.ip-company{display:flex;align-items:center;gap:6px;flex-wrap:wrap;color:#626b78;font-size:13px;margin:0}
+.ip-company .material-symbols-outlined{font-size:17px;color:#0066cc}
+.ip-separator{color:#b8bec8}
+.ip-status{display:inline-flex;align-items:center;justify-content:center;white-space:nowrap;border-radius:999px;padding:5px 10px;font-size:11px;font-weight:700}
+.ip-status-success{background:#e8f7ed;color:#08743a}
+.ip-status-info{background:#eaf2ff;color:#005cba}
+.ip-status-complete{background:#e9f7f1;color:#176c4b}
+.ip-status-warning{background:#fff3e8;color:#a04d00}
+.ip-status-muted{background:#f1f3f5;color:#68717d}
+.ip-overview-grid{display:grid;grid-template-columns:1.35fr 1fr 1fr .9fr;gap:0;padding-top:19px}
+.ip-progress-metric,.ip-metric{padding:2px 18px;min-width:0;border-right:1px solid #edf0f3}
+.ip-progress-metric{padding-left:0}
+.ip-metric:last-child{border-right:0;padding-right:0}
+.ip-metric-label{display:block;color:#737b87;font-size:11px;font-weight:650;margin-bottom:8px}
+.ip-not-calculated{display:block;font-size:19px;line-height:1.3;color:#596575;font-weight:650}
+.ip-progress-metric p,.ip-metric p{font-size:11px;line-height:1.5;color:#8a919c;margin:5px 0 0}
+.ip-metric{display:flex;align-items:flex-start;gap:10px}
+.ip-metric-icon{width:32px;height:32px;display:grid;place-items:center;border-radius:10px;background:#edf4ff;color:#0066cc;flex:0 0 auto}
+.ip-metric-icon .material-symbols-outlined{font-size:18px}
+.ip-metric strong{display:block;font-size:18px;font-weight:700;line-height:1.3}
+.ip-metric strong small{font-size:11px;color:#7d8590;font-weight:500}
+.ip-metric .ip-date-value{font-size:14px}
+.ip-main-grid{display:grid;grid-template-columns:1.2fr 1fr;gap:15px}
+.ip-card{padding:19px;min-width:0}
+.ip-card-heading{display:flex;align-items:center;gap:11px;margin-bottom:16px}
+.ip-card-heading>div{min-width:0;flex:1}
+.ip-card-heading h3{font-size:15px;font-weight:700;margin:0 0 3px}
+.ip-card-heading p{font-size:11px;color:#89919d;margin:0;line-height:1.5}
+.ip-card-icon{width:36px;height:36px;display:grid;place-items:center;border-radius:11px;flex:0 0 auto;background:#eaf2ff;color:#0066cc}
+.ip-card-icon .material-symbols-outlined{font-size:20px}
+.ip-icon-blue{background:#eaf2ff;color:#0066cc}
+.ip-icon-green{background:#e9f7ee;color:#16834a}
+.ip-icon-orange{background:#fff2e8;color:#b75b0c}
+.ip-icon-purple{background:#f2edff;color:#6f48bb}
+.ip-icon-teal{background:#e7f8f6;color:#16877b}
+.ip-unavailable{display:flex;align-items:flex-start;gap:10px;padding:13px;border:1px dashed #dce3ec;border-radius:12px;background:#f9fbfd;color:#536172}
+.ip-unavailable>.material-symbols-outlined{color:#527cae;font-size:19px;flex:0 0 auto}
+.ip-unavailable strong{display:block;font-size:12px;margin-bottom:4px}
+.ip-unavailable p{font-size:11px;line-height:1.6;color:#7b8592;margin:0}
+.ip-compact-empty{padding:13px;border-radius:11px;background:#f7f8fa;color:#747e8b;font-size:12px;line-height:1.65}
+.ip-evaluation-list{display:flex;flex-direction:column;gap:10px}
+.ip-evaluation-item{padding:13px;border:1px solid #e9edf2;border-radius:12px}
+.ip-evaluation-top{display:flex;align-items:center;justify-content:space-between;gap:10px}
+.ip-evaluation-top>strong{font-size:12px}
+.ip-score-row{display:flex;align-items:center;justify-content:space-between;margin:12px 0 7px;color:#737c89;font-size:11px}
+.ip-score-row strong{font-size:19px;color:#08743a}
+.ip-evaluation-item p{font-size:12px;line-height:1.6;color:#566170;margin:0 0 7px}
+.ip-evaluation-item small{font-size:10px;color:#9299a3}
+.ip-evaluation-pending{margin-top:10px}
+.ip-reports{padding-bottom:13px}
+.ip-report-list{display:flex;flex-direction:column}
+.ip-report-row{display:flex;align-items:center;gap:11px;padding:12px 0;border-top:1px solid #eff1f4}
+.ip-report-icon{width:34px;height:34px;display:grid;place-items:center;background:#f0f5ff;color:#2469ba;border-radius:10px;flex:0 0 auto}
+.ip-report-info{flex:1;min-width:0}
+.ip-report-info strong{display:block;font-size:12px;line-height:1.5}
+.ip-report-info small{display:block;font-size:10px;color:#89919d;margin-top:3px}
+.ip-card-actions{display:flex;justify-content:flex-end;padding-top:12px;border-top:1px solid #eff1f4}
+.ip-card-actions a,.ip-heading-link{display:inline-flex;align-items:center;gap:5px;color:#0066cc;font-size:11px;font-weight:700;text-decoration:none}
+.ip-card-actions .material-symbols-outlined,.ip-heading-link .material-symbols-outlined{font-size:16px}
+.ip-journals .ip-card-heading{align-items:center}
+.ip-heading-link{margin-left:auto;white-space:nowrap}
+.ip-journal-summary{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:12px}
+.ip-journal-summary span{background:#f4f6f8;border-radius:8px;padding:6px 9px;color:#68717e;font-size:10px}
+.ip-journal-summary strong{color:#202a38;font-size:12px;margin-right:3px}
+.ip-journal-list{display:flex;flex-direction:column}
+.ip-journal-row{display:flex;align-items:flex-start;gap:12px;padding:13px 0;border-top:1px solid #eff1f4}
+.ip-journal-date{width:42px;flex:0 0 auto;text-align:center;padding:5px 0;border-radius:9px;background:#f0f5ff;color:#145ba8}
+.ip-journal-date strong{display:block;font-size:17px;line-height:1.2}
+.ip-journal-date small{display:block;font-size:9px}
+.ip-journal-content{flex:1;min-width:0}
+.ip-journal-content p{font-size:12px;line-height:1.6;margin:0 0 5px;color:#465160}
+.ip-journal-content small{font-size:10px;color:#9299a3}
+.ip-bottom-grid{display:grid;grid-template-columns:1fr 1fr;gap:15px}
+.ip-data-note ul{padding-left:18px;margin:0;color:#66717f;font-size:11px;line-height:1.8}
+.ip-data-note code{font-size:10px;background:#f0f2f5;padding:2px 4px;border-radius:4px;color:#394455}
+.ip-empty{padding:46px 22px;text-align:center}
+.ip-empty>.material-symbols-outlined{display:inline-grid;place-items:center;width:54px;height:54px;border-radius:17px;background:#edf4ff;color:#0066cc;font-size:28px}
+.ip-empty h2{font-size:19px;font-weight:700;margin:14px 0 7px}
+.ip-empty p{max-width:650px;margin:0 auto 17px;color:#78818e;font-size:12px;line-height:1.7}
+@media(max-width:1100px){.ip-overview-grid{grid-template-columns:1fr 1fr;row-gap:18px}.ip-progress-metric,.ip-metric{padding:0 14px;border-right:0}.ip-progress-metric{padding-left:0}.ip-metric:nth-child(2){border-left:1px solid #edf0f3}.ip-metric:nth-child(4){border-left:1px solid #edf0f3}}
+@media(max-width:760px){.ip-heading{align-items:flex-start;flex-direction:column}.ip-heading h1{font-size:25px}.ip-heading-actions{width:100%}.ip-button{flex:1}.ip-overview-card,.ip-card{padding:15px}.ip-overview-top{flex-direction:column}.ip-overview-grid{grid-template-columns:1fr 1fr;row-gap:17px}.ip-progress-metric,.ip-metric{padding:0 10px}.ip-progress-metric{padding-left:0}.ip-metric:nth-child(2){border-left:1px solid #edf0f3}.ip-metric:nth-child(3){padding-left:0}.ip-metric:nth-child(4){border-left:1px solid #edf0f3}.ip-main-grid,.ip-bottom-grid{grid-template-columns:1fr}.ip-journals .ip-card-heading{flex-wrap:wrap}.ip-heading-link{margin-left:0;width:100%;justify-content:flex-end}.ip-report-row{align-items:flex-start;flex-wrap:wrap}.ip-report-row>.ip-status{margin-left:45px}.ip-journal-row{flex-wrap:wrap}.ip-journal-row>.ip-status{margin-left:54px}.ip-empty{padding:32px 16px}}
+
+.ip-route-note{font-size:10px;color:#9299a3;margin:8px 0 0;line-height:1.5}

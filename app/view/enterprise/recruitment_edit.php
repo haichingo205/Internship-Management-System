@@ -1,0 +1,28 @@
+<div class="er-breadcrumb"><a href="<?=e(route_url('dn-tin-tuyen-dung'))?>">Quản lý tin tuyển dụng</a> › <a href="<?=e(route_url('dn-chi-tiet-tin').'&ma_tin='.rawurlencode($post['MA_TIN']))?>"><?=e($post['MA_TIN'])?></a> › <b>Chỉnh sửa</b></div>
+<div class="er-page-head"><div><h2>Chỉnh sửa tin tuyển dụng</h2><p class="er-muted">Cập nhật thông tin tin tuyển dụng, hạn nộp và yêu cầu thực tập.</p><p class="text-xs text-gray-500 mt-2">Mã tin: <b><?=e($post['MA_TIN'])?></b></p></div><a class="er-btn secondary" href="<?=e(route_url('dn-chi-tiet-tin').'&ma_tin='.rawurlencode($post['MA_TIN']))?>">← Quay lại chi tiết</a></div>
+<?php if($errorMessage!==''):?><div class="er-alert error"><?=e($errorMessage)?></div><?php endif;?>
+<section class="er-card">
+<form method="post" action="<?=e(route_url('dn-chinh-sua-tin').'&ma_tin='.rawurlencode($post['MA_TIN']))?>" data-edit-form>
+<input type="hidden" name="csrf_token" value="<?=e($csrfToken)?>">
+<div class="mb-5"><h3 class="er-section-head">Thông tin tin tuyển dụng</h3><p class="er-muted">Các trường được điền bằng dữ liệu hiện tại của tin.</p></div>
+<div class="er-form-grid">
+<div class="er-field wide"><label for="edit-title">Tiêu đề tin tuyển dụng *</label><input id="edit-title" name="title" maxlength="255" required value="<?=e($old['title']??$post['TIEU_DE'])?>"></div>
+<div class="er-field wide"><label for="edit-description">Mô tả tin tuyển dụng *</label><textarea id="edit-description" name="description" required><?=e($old['description']??$post['MO_TA'])?></textarea></div>
+<div class="er-field"><label>Ngày đăng</label><input type="date" value="<?=e($post['NGAY_DANG'])?>" readonly disabled><small class="text-gray-500">Ngày đăng được giữ nguyên khi chỉnh sửa.</small></div>
+<div class="er-field"><label for="edit-deadline">Hạn nộp hồ sơ *</label><input id="edit-deadline" type="date" name="deadline" min="<?=e($post['NGAY_DANG'])?>" required value="<?=e($old['deadline']??$post['HAN_NOP'])?>"></div>
+<div class="er-field"><label for="edit-industry">Ngành *</label><select id="edit-industry" name="industry" required><?php foreach($options['industries'] as $x):?><option value="<?=e($x['MA_NGANH'])?>" <?=($old['industry']??$post['MA_NGANH'])===$x['MA_NGANH']?'selected':''?>><?=e($x['TEN_NGANH'])?></option><?php endforeach;?></select></div>
+<div class="er-field"><label for="edit-period">Đợt thực tập</label><select id="edit-period" name="period"><option value="">Không gắn đợt</option><?php foreach($options['periods'] as $x):?><option value="<?=e($x['MA_DOT'])?>" <?=($old['period']??($post['MA_DOT']??''))===$x['MA_DOT']?'selected':''?>><?=e($x['TEN_DOT'])?> (<?=e($x['TRANG_THAI'])?>)</option><?php endforeach;?></select></div>
+<div class="er-field"><label>Trạng thái tin</label><?php if($post['TRANG_THAI']==='DANG_TUYEN'):?><select name="status"><option value="DANG_TUYEN" <?=($old['status']??'DANG_TUYEN')==='DANG_TUYEN'?'selected':''?>>Đang tuyển</option><option value="DA_DONG" <?=($old['status']??'DANG_TUYEN')==='DA_DONG'?'selected':''?>>Đã đóng</option></select><?php else:?><input value="<?=e($post['TRANG_THAI']==='HET_HAN'?'Hết hạn':'Đã đóng')?>" readonly disabled><input type="hidden" name="status" value="<?=e($post['TRANG_THAI'])?>"><small class="text-gray-500">Trạng thái này không thể chuyển ngược từ màn hình chỉnh sửa.</small><?php endif;?></div>
+</div>
+<hr class="my-7">
+<div class="mb-4"><h3 class="er-section-head">Vị trí thực tập</h3><p class="er-muted">Mã vị trí lấy từ danh mục dùng chung và không thể đổi tại đây; số lượng tuyển được lưu riêng cho tin này.</p></div>
+<div class="er-position-card"><div class="flex items-center justify-between gap-3"><b><?=e($post['TEN_VI_TRI']??'Không tìm thấy vị trí')?></b></div><label for="edit-quota" class="block mt-3">Số lượng cần tuyển *</label><input id="edit-quota" name="quota" type="number" min="1" max="2147483647" step="1" required value="<?=e($old['quota']??$post['SO_LUONG'])?>" class="mt-1 w-full rounded-md border border-gray-300 px-3 py-2"><p class="mt-2"><?=nl2br(e($post['MO_TA_CONG_VIEC']??''))?></p><small>Mã vị trí: <?=e($post['MA_VI_TRI'])?> · Chỉ tiêu này chỉ áp dụng cho tin hiện tại.</small></div>
+<hr class="my-7">
+<div class="mb-4"><h3 class="er-section-head">Yêu cầu tuyển dụng</h3><p class="er-muted">Có thể sửa, xóa yêu cầu hiện tại hoặc thêm yêu cầu mới.</p></div>
+<div data-edit-requirements>
+<?php $reqs=$old['requirements']??$post['requirements'];foreach($reqs as $req):?><div class="er-requirement"><input type="hidden" name="requirement_ids[]" value="<?=e($req['id']??$req['MA_YC']??'')?>"><input type="text" name="requirements[]" maxlength="500" required value="<?=e($req['content']??$req['NOI_DUNG_YEU_CAU']??'')?>" placeholder="Nhập yêu cầu tuyển dụng"><button type="button" class="er-btn danger" data-remove-requirement>Xóa</button></div><?php endforeach;?>
+</div>
+<button type="button" class="er-btn secondary mt-2" data-add-edit-requirement>+ Thêm yêu cầu</button>
+<div class="flex justify-end gap-3 mt-8"><a class="er-btn secondary" href="<?=e(route_url('dn-chi-tiet-tin').'&ma_tin='.rawurlencode($post['MA_TIN']))?>">Hủy</a><button class="er-btn" type="submit">Lưu thay đổi</button></div>
+</form></section>
+<div class="er-modal" data-save-modal><div class="er-modal-box"><h3 class="text-lg font-bold">Xác nhận lưu thay đổi</h3><p class="er-muted mt-2">Bạn có chắc chắn muốn cập nhật thông tin tin tuyển dụng <b><?=e($post['MA_TIN'])?></b>?</p><div class="er-modal-actions"><button type="button" class="er-btn secondary" data-save-cancel>Kiểm tra lại</button><button type="button" class="er-btn" data-save-confirm>Xác nhận lưu</button></div></div></div>

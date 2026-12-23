@@ -1,0 +1,89 @@
+/* Admin account detail & role pages — aligned with the existing UniIntern Apple-inspired system. */
+.aap-page{width:100%;max-width:1040px;margin:0 auto;padding:4px 0 32px;display:flex;flex-direction:column;gap:22px;color:#1d1d1f}
+.aap-role-page{max-width:900px}
+.aap-page-heading{display:flex;align-items:flex-end;justify-content:space-between;gap:18px;flex-wrap:wrap}
+.aap-eyebrow{font-size:11px;font-weight:700;letter-spacing:.09em;color:#7a7a7a;margin-bottom:9px}
+.aap-eyebrow span{color:#c4c4c7;padding:0 5px}
+.aap-page-heading h1{font-size:30px;line-height:1.2;letter-spacing:-.035em;font-weight:650;margin:0;color:#1d1d1f}
+.aap-page-heading p{font-size:14px;color:#636366;margin:8px 0 0}
+.aap-button{min-height:42px;padding:0 16px;border:1px solid #e0e0e0;border-radius:11px;display:inline-flex;align-items:center;justify-content:center;gap:8px;font:600 13px/1 Inter,sans-serif;text-decoration:none;cursor:pointer;transition:background .16s,border-color .16s,transform .16s;white-space:nowrap}
+.aap-button .material-symbols-outlined{font-size:19px}
+.aap-button-primary{background:#0066cc;color:#fff;border-color:#0066cc}
+.aap-button-primary:hover{background:#0071e3;border-color:#0071e3}
+.aap-button-ghost{background:#fff;color:#303032}
+.aap-button-ghost:hover{background:#f5f5f7;border-color:#c8c8cc}
+.aap-button-danger{background:#fff;color:#b42318;border-color:#f1c5c2}
+.aap-button-danger:hover{background:#fff5f4}
+.aap-button-success{background:#fff;color:#15803d;border-color:#b9dfc7}
+.aap-button-success:hover{background:#f0fdf4}
+.aap-button:disabled{opacity:.48;cursor:not-allowed}
+.aap-action-row{display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+.aap-action-row form{margin:0}
+.aap-action-note{display:inline-flex;align-items:center;gap:7px;color:#777;font-size:12px;padding:0 5px}
+.aap-action-note .material-symbols-outlined{font-size:18px}
+.aap-card{background:#fff;border:1px solid #e0e0e0;border-radius:18px;padding:22px;display:flex;flex-direction:column;gap:20px;box-shadow:0 1px 2px rgba(0,0,0,.025)}
+.aap-card-heading{display:flex;align-items:center;gap:12px;padding-bottom:16px;border-bottom:1px solid #f0f0f0}
+.aap-card-heading>div:nth-child(2){min-width:0;flex:1}
+.aap-card-heading h2{font-size:17px;line-height:1.3;font-weight:650;margin:0;color:#1d1d1f}
+.aap-card-heading p{font-size:12px;line-height:1.5;color:#7a7a7a;margin:4px 0 0}
+.aap-card-icon{width:40px;height:40px;flex:0 0 40px;border-radius:12px;background:#ecf0ff;color:#0066cc;display:grid;place-items:center}
+.aap-card-icon .material-symbols-outlined{font-size:21px}
+.aap-card-icon.is-profile{background:#ecfdf3;color:#15803d}
+.aap-card-icon.is-role{background:#f2edff;color:#6941c6}
+.aap-info-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:20px 24px;margin:0}
+.aap-info-grid>div{min-width:0}
+.aap-info-grid dt{font-size:11px;font-weight:600;color:#8a8a8e;margin-bottom:7px}
+.aap-info-grid dd{font-size:14px;font-weight:550;color:#242426;margin:0;overflow-wrap:anywhere}
+.aap-code{font-family:ui-monospace,SFMono-Regular,Menlo,monospace;letter-spacing:.01em}
+.aap-role{display:inline-flex;align-items:center;padding:5px 10px;border-radius:999px;background:#f3f4f6;color:#424247;font-size:12px;font-weight:650}
+.aap-status{display:inline-flex;align-items:center;gap:7px;border-radius:999px;padding:6px 10px;font-size:11px;font-weight:650;white-space:nowrap;margin-left:auto}
+.aap-status i{width:6px;height:6px;border-radius:50%;background:currentColor}
+.aap-status.is-active{background:#dcfce7;color:#166534}
+.aap-status.is-locked{background:#fff1f0;color:#b42318}
+.aap-status.is-pending{background:#fef3c7;color:#92400e}
+.aap-profile-grid{grid-template-columns:repeat(3,minmax(0,1fr))}
+.aap-empty-profile{display:flex;gap:14px;align-items:flex-start;padding:18px;border-radius:12px;background:#f8fafc;border:1px dashed #d6d9df;color:#5f636b}
+.aap-empty-profile>.material-symbols-outlined{font-size:26px;color:#8a8f98}
+.aap-empty-profile b{font-size:13px;color:#34363a}
+.aap-empty-profile p{font-size:12px;line-height:1.65;color:#717780;margin:5px 0 0;max-width:720px}
+.aap-alert{display:flex;align-items:flex-start;gap:10px;padding:13px 15px;border-radius:12px;font-size:13px;line-height:1.6;border:1px solid transparent}
+.aap-alert>.material-symbols-outlined{font-size:19px;flex:0 0 auto;margin-top:1px}
+.aap-alert.success{background:#f0fdf4;color:#166534;border-color:#bbf7d0}
+.aap-alert.error{background:#fff5f4;color:#a52820;border-color:#fecaca}
+.aap-alert.warning{background:#fffbeb;color:#92400e;border-color:#fde68a}
+.aap-alert.info{background:#eff6ff;color:#1d4e89;border-color:#bfdbfe}
+.aap-role-account-grid{grid-template-columns:repeat(3,minmax(0,1fr))}
+.aap-role-form{gap:22px}
+.aap-role-heading{border:0;padding:0}
+.aap-role-options{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+.aap-role-option{display:flex;align-items:center;gap:12px;min-height:72px;padding:13px 14px;border:1px solid #e2e3e7;border-radius:13px;background:#fff;cursor:pointer;transition:border-color .15s,background .15s,box-shadow .15s}
+.aap-role-option:hover{border-color:#9bbfe9;background:#fbfdff}
+.aap-role-option.is-selected{border-color:#0066cc;background:#f5f9ff;box-shadow:0 0 0 1px rgba(0,102,204,.08)}
+.aap-role-option.is-disabled{opacity:.62;cursor:not-allowed}
+.aap-role-option input{position:absolute;opacity:0;pointer-events:none}
+.aap-role-option-icon{width:36px;height:36px;display:grid;place-items:center;border-radius:10px;background:#f3f4f6;color:#52525b;font-size:20px}
+.aap-role-option.is-selected .aap-role-option-icon{background:#e5efff;color:#0066cc}
+.aap-role-option-copy{display:flex;flex-direction:column;gap:4px;min-width:0;flex:1}
+.aap-role-option-copy b{font-size:13px;color:#29292c}
+.aap-role-option-copy small{font-size:11px;color:#85858a}
+.aap-role-check{font-size:20px;color:#b2b2b8}
+.aap-role-option.is-selected .aap-role-check{color:#0066cc}
+.aap-permission-summary{padding:17px 18px;background:#f7f9fc;border:1px solid #e8edf4;border-radius:13px}
+.aap-summary-heading{display:flex;align-items:center;gap:10px}
+.aap-summary-heading>.material-symbols-outlined{color:#0066cc;font-size:22px}
+.aap-summary-heading h3{font-size:13px;font-weight:650;margin:0}
+.aap-summary-heading p{font-size:11px;color:#0066cc;margin:3px 0 0;font-weight:600}
+#aap-role-summary-description{font-size:12px;line-height:1.7;color:#535967;margin:12px 0 8px}
+.aap-permission-summary>small{font-size:10px;color:#888}
+.aap-form-footer{display:flex;justify-content:flex-end;gap:10px;padding-top:17px;border-top:1px solid #f0f0f0}
+@media(max-width:850px){.aap-info-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.aap-profile-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:600px){.aap-page{padding:4px 0 24px;gap:17px}.aap-page-heading{align-items:stretch;flex-direction:column}.aap-page-heading h1{font-size:25px}.aap-page-heading>.aap-button{width:100%}.aap-action-row{display:grid;grid-template-columns:1fr}.aap-action-row>*{width:100%}.aap-action-row form .aap-button{width:100%}.aap-card{padding:17px;border-radius:15px;gap:16px}.aap-card-heading{align-items:flex-start;flex-wrap:wrap}.aap-card-heading>.aap-status{margin-left:52px}.aap-info-grid,.aap-profile-grid,.aap-role-account-grid{grid-template-columns:1fr 1fr;gap:16px 12px}.aap-role-options{grid-template-columns:1fr}.aap-role-option{min-height:66px}.aap-form-footer{flex-direction:column-reverse}.aap-form-footer .aap-button{width:100%}}
+@media(max-width:380px){.aap-info-grid,.aap-profile-grid,.aap-role-account-grid{grid-template-columns:1fr}}
+
+.aap-empty-profile.is-warning{background:#fffbeb;border-color:#f5d68b;color:#92400e}.aap-empty-profile.is-warning>.material-symbols-outlined{color:#b45309}
+
+.aap-role-select-field{display:flex;flex-direction:column;gap:7px}
+.aap-role-select-field>span{font-size:13px;font-weight:600;color:#343438}
+.aap-role-select-field select{width:100%;height:46px;padding:0 14px;border:1px solid #e0e0e0;border-radius:11px;background:#fff;color:#1d1d1f;font:14px Inter,sans-serif;outline:none}
+.aap-role-select-field select:focus{border-color:#0071e3;box-shadow:0 0 0 2px rgba(0,102,204,.13)}
+.aap-role-select-field select:disabled{background:#f5f5f7;color:#777;cursor:not-allowed}

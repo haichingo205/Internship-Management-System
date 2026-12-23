@@ -1,0 +1,18 @@
+<?php
+declare(strict_types=1);
+$totalPages=max(1,(int)$totalPages);
+$qs=$filters;
+?>
+<section class="as-page">
+ <div class="as-heading"><div><div class="as-crumb">QUẢN TRỊ HỆ THỐNG / QUẢN LÝ ĐÀO TẠO</div><h1>Quản lý sinh viên</h1><p>Quản lý hồ sơ sinh viên theo lớp, khóa học, ngành đào tạo.</p></div><a class="as-primary" href="<?=e(route_url('admin-them-sinh-vien'))?>">＋ Thêm sinh viên mới</a></div>
+ <?php if(!empty($flash['message'])): ?><div class="as-alert"><?=e($flash['message'])?><?php if(!empty($flash['initial_password'])): ?><p>Tên đăng nhập: <b><?=e($flash['username'])?></b> · Mật khẩu khởi tạo (chỉ hiển thị lần này): <b><?=e($flash['initial_password'])?></b></p><?php endif;?></div><?php endif;?>
+ <form class="as-filters" method="get" action="<?=e(base_url().'/')?>"><input type="hidden" name="page" value="admin-quan-ly-sinh-vien"><input name="q" value="<?=e($filters['q'])?>" placeholder="Tìm mã SV, họ tên, email, số điện thoại...">
+ <select name="major"><option value="">Tất cả ngành</option><?php foreach($options['majors'] as $m):?><option value="<?=e($m['MA_NGANH'])?>" <?=($filters['major']===$m['MA_NGANH']?'selected':'')?>><?=e($m['TEN_NGANH'])?></option><?php endforeach;?></select>
+ <select name="course"><option value="">Tất cả khóa học</option><?php foreach($options['courses'] as $v):?><option <?=($filters['course']===$v?'selected':'')?> value="<?=e($v)?>"><?=e($v)?></option><?php endforeach;?></select>
+ <select name="class"><option value="">Tất cả lớp</option><?php foreach($options['classes'] as $v):?><option <?=($filters['class']===$v?'selected':'')?> value="<?=e($v)?>"><?=e($v)?></option><?php endforeach;?></select><button class="as-primary">Lọc dữ liệu</button><a href="<?=e(route_url('admin-quan-ly-sinh-vien'))?>">Xóa lọc</a></form>
+ <div class="as-table-wrap"><div class="as-table-title"><b>Danh sách sinh viên</b><span><?=number_format($totalStudents)?> kết quả · Trang <?=$pageNumber?>/<?=$totalPages?></span></div><table><thead><tr><th>STT</th><th>Mã SV</th><th>Họ tên</th><th>Ngày sinh</th><th>Lớp</th><th>Khóa học</th><th>Ngành</th><th>Email</th><th>SĐT</th><th>Thao tác</th></tr></thead><tbody>
+ <?php if(!$students):?><tr><td colspan="10" class="as-empty">Không tìm thấy sinh viên phù hợp.</td></tr><?php else:foreach($students as $i=>$s):?><tr><td><?=($pageNumber-1)*$perPage+$i+1?></td><td><b><?=e($s['MA_SV'])?></b></td><td><?=e($s['HO_TEN'])?></td><td><?=e(date('d/m/Y',strtotime($s['NGAY_SINH'])))?></td><td><?=e($s['LOP'])?></td><td><?=e($s['KHOA_HOC'])?></td><td><?=e($s['TEN_NGANH'])?></td><td><?=e($s['EMAIL'])?></td><td><?=e($s['SDT'])?></td><td class="as-actions"><a href="<?=e(route_url('admin-chi-tiet-sinh-vien').'&id='.rawurlencode($s['MA_SV']))?>" title="Chi tiết">Xem</a><a href="<?=e(route_url('admin-cap-nhat-sinh-vien').'&id='.rawurlencode($s['MA_SV']))?>" title="Cập nhật">Sửa</a><form method="post" action="<?=e(route_url('admin-quan-ly-sinh-vien'))?>" onsubmit="return confirm('Bạn chắc chắn muốn xóa hồ sơ sinh viên này?')"><input type="hidden" name="csrf_token" value="<?=e($csrfToken)?>"><input type="hidden" name="action" value="delete_student"><input type="hidden" name="student_id" value="<?=e($s['MA_SV'])?>"><button type="submit">Xóa</button></form></td></tr><?php endforeach;endif;?>
+ </tbody></table><div class="as-pagination"><?php
+ foreach(['Trước'=>max(1,$pageNumber-1),'Sau'=>min($totalPages,$pageNumber+1)] as $label=>$p){$params=array_merge($qs,['p'=>$p]);echo '<a href="'.e(base_url().'/'.'?'.http_build_query(array_merge(['page'=>'admin-quan-ly-sinh-vien'],$params))).'">'.e($label).'</a> ';}
+ ?></div></div>
+</section>

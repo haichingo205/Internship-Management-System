@@ -1,0 +1,50 @@
+/* Student detail page – Apple-inspired lecturer portal */
+.teacher-detail-page{max-width:1360px}
+.student-detail-hero{display:flex;align-items:center;gap:20px;padding:25px 26px;background:#fff;border:1px solid #e3e5e8;border-radius:18px;box-shadow:0 5px 18px rgba(20,35,55,.035);margin:0 0 18px}
+.student-detail-avatar{width:76px;height:76px;flex:none;border-radius:50%;display:grid;place-items:center;background:linear-gradient(145deg,#eaf3ff,#d7e8ff);color:#0066cc;font-size:29px;font-weight:750}
+.student-detail-identity{flex:1;min-width:0}.student-detail-identity h2{font-size:27px;font-weight:750;letter-spacing:-.03em;margin:5px 0 8px;color:#1d1d1f}
+.student-detail-meta{display:flex;flex-wrap:wrap;gap:8px 15px;color:#737780;font-size:12px;margin-bottom:10px}
+.student-detail-meta span:first-child{color:#0066cc;font-weight:650;font-variant-numeric:tabular-nums}
+.student-detail-actions{display:flex;flex-direction:column;gap:8px;align-items:stretch}
+.student-detail-tabs{display:flex;gap:7px;overflow-x:auto;padding:4px 2px 15px;margin-bottom:2px;scrollbar-width:thin}
+.student-detail-tab{appearance:none;border:1px solid #e1e4e8;background:#fff;color:#50545b;border-radius:999px;padding:10px 15px;font-size:12px;font-weight:650;white-space:nowrap;cursor:pointer;transition:background .15s,border-color .15s,color .15s}
+.student-detail-tab:hover{border-color:#a9c9ef;color:#005eb8}.student-detail-tab.is-active{background:#0066cc;color:#fff;border-color:#0066cc;box-shadow:0 3px 8px rgba(0,102,204,.16)}
+.student-detail-tab:focus-visible{outline:3px solid rgba(0,102,204,.22);outline-offset:2px}
+.student-detail-panels{min-width:0}.student-detail-panel{display:grid;grid-template-columns:minmax(0,1fr);gap:16px}.student-detail-panel[hidden]{display:none!important}
+.student-detail-panel>.teacher-section-card{width:100%}
+.student-section-icon{font-size:22px;color:#0066cc}
+.student-personal-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:0;margin:0;padding:6px 20px 18px}
+.student-personal-item{padding:14px 12px;border-bottom:1px solid #f0f1f3;min-width:0}
+.student-personal-item dt,.student-assignment-grid dt{font-size:11px;color:#81858d;margin-bottom:6px}
+.student-personal-item dd,.student-assignment-grid dd{margin:0;font-size:13px;font-weight:620;color:#25282d;overflow-wrap:anywhere}
+.student-related-summary{margin-top:16px}
+.student-summary-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px;padding:20px}
+.student-summary-grid>div{min-width:0}.student-summary-grid span{display:block;color:#81858d;font-size:11px;margin-bottom:6px}.student-summary-grid strong{display:block;font-size:13px;color:#262a30;overflow-wrap:anywhere}.student-summary-grid .text-link{color:#0066cc}
+.student-assignment-detail{padding:20px;border-bottom:1px solid #eceef1}.student-assignment-detail:last-child{border-bottom:0}
+.student-assignment-title{display:flex;justify-content:space-between;align-items:flex-start;gap:12px;margin-bottom:8px}.student-assignment-title h4{font-size:16px;margin:4px 0 0;color:#22262c}
+.student-assignment-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:17px;margin:16px 0}
+.student-assignment-grid>div{min-width:0}
+.student-resume-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0 22px;padding:8px 20px}
+.student-resume-field{padding:14px 0;border-bottom:1px solid #eff0f2;min-width:0}
+.student-resume-field h4,.student-file-section h4{font-size:12px;font-weight:700;color:#363a40;margin:0 0 7px}
+.student-resume-field p{font-size:12px;line-height:1.65;color:#666b73;margin:0;overflow-wrap:anywhere}
+.student-file-section{border-top:1px solid #e9ebee;padding-top:15px;margin:4px 20px 12px}
+.student-file-section h4{margin-bottom:8px}.student-legacy-file{display:flex;gap:10px;align-items:flex-start;padding:12px;background:#f6f8fb;border-radius:10px;color:#68717c}.student-legacy-file .material-symbols-outlined{color:#0066cc}.student-legacy-file p{font-size:12px;margin:0;line-height:1.5}
+.student-progress-stat-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:13px}
+.student-progress-stat-grid article{background:#fff;border:1px solid #e3e5e8;border-radius:14px;padding:17px;display:grid;grid-template-columns:30px 1fr;align-items:center;column-gap:9px}
+.student-progress-stat-grid .material-symbols-outlined{grid-row:span 2;color:#0066cc;font-size:22px}.student-progress-stat-grid small{font-size:11px;color:#777}.student-progress-stat-grid strong{font-size:22px;color:#222;font-variant-numeric:tabular-nums}
+.student-progress-assignment{display:grid;grid-template-columns:1fr auto;gap:7px 15px;padding:15px 20px;border-bottom:1px solid #eee;align-items:center}
+.student-progress-assignment>div strong,.student-progress-assignment>div span{display:block}.student-progress-assignment>div strong{font-size:13px}.student-progress-assignment>div span{font-size:11px;color:#81858d;margin-top:4px}.student-progress-assignment>small{grid-column:1/-1;color:#777;font-size:11px}
+.student-progress-link{padding:15px 20px}
+.student-diary-entry{display:flex;gap:16px;padding:17px 20px;border-bottom:1px solid #eceef1}.student-diary-date{width:55px;flex:none;height:58px;border-radius:11px;background:#eff6ff;display:flex;flex-direction:column;align-items:center;justify-content:center;color:#0066cc}
+.student-diary-date strong{font-size:20px;line-height:1.1}.student-diary-date span{font-size:10px;margin-top:3px}
+.student-diary-content{flex:1;min-width:0}.student-diary-heading,.student-report-heading{display:flex;align-items:center;justify-content:space-between;gap:12px}.student-diary-heading>strong,.student-report-heading>strong{font-size:13px}
+.student-diary-content p{font-size:12px;color:#5e636b;line-height:1.65;margin:8px 0}.student-diary-content small{font-size:10px;color:#999}
+.student-report-entry{display:flex;align-items:flex-start;gap:12px;padding:17px 20px;border-bottom:1px solid #eceef1}.student-report-icon{width:38px;height:38px;flex:none;border-radius:10px;background:#eef5ff;color:#0066cc;display:grid;place-items:center}
+.student-report-content{flex:1;min-width:0}.student-report-content>p{font-size:11px;color:#858991;margin:6px 0 9px}.student-report-content details{font-size:11px;color:#555}.student-report-content summary{cursor:pointer;color:#0066cc;font-weight:650}.student-report-content details>div{padding:10px 0;line-height:1.6;overflow-wrap:anywhere}
+.student-file-link{font-size:11px;color:#0066cc;font-weight:650;text-decoration:none;white-space:nowrap;padding-top:5px}
+.student-evaluation-entry{padding:18px 20px;border-bottom:1px solid #eceef1}.student-evaluation-top{display:flex;align-items:flex-start;justify-content:space-between;gap:14px;margin-bottom:10px}.student-evaluation-top>div>strong{display:block;font-size:13px}.student-evaluation-top small{display:block;font-size:10px;color:#888;margin-top:5px}
+.student-evaluation-score{font-size:22px;color:#0066cc;white-space:nowrap;font-variant-numeric:tabular-nums}.student-evaluation-score small{font-size:11px;color:#888}.student-evaluation-entry p{font-size:12px;line-height:1.6;color:#5e636b;margin:10px 0 0}
+@media(max-width:1000px){.student-personal-grid,.student-summary-grid,.student-assignment-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.student-progress-stat-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:720px){.student-detail-hero{align-items:flex-start;flex-wrap:wrap;padding:18px}.student-detail-avatar{width:60px;height:60px;font-size:23px}.student-detail-identity{flex:1 1 calc(100% - 80px)}.student-detail-identity h2{font-size:22px}.student-detail-actions{width:100%;flex-direction:row;flex-wrap:wrap}.student-detail-actions .teacher-btn{flex:1}.student-personal-grid{grid-template-columns:repeat(2,minmax(0,1fr));padding:4px 12px 12px}.student-summary-grid,.student-assignment-grid{grid-template-columns:repeat(2,minmax(0,1fr));padding:16px}.student-resume-grid{grid-template-columns:1fr;padding:8px 16px}.student-file-section{margin-left:16px;margin-right:16px}.student-progress-stat-grid{gap:9px}.student-progress-stat-grid article{padding:13px}.student-assignment-detail{padding:16px}.student-diary-entry,.student-report-entry{padding:14px}.student-report-entry{flex-wrap:wrap}.student-report-content{flex-basis:calc(100% - 55px)}.student-file-link{margin-left:50px}}
+@media(max-width:430px){.student-personal-grid,.student-summary-grid,.student-assignment-grid{grid-template-columns:1fr}.student-detail-actions{flex-direction:column}.student-progress-stat-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.student-progress-stat-grid strong{font-size:19px}.student-diary-entry{gap:10px}.student-diary-date{width:46px}.student-assignment-title{flex-direction:column}.student-evaluation-top{flex-direction:column}.student-evaluation-score{font-size:20px}}

@@ -1,0 +1,24 @@
+
+.admin-action-page{max-width:1080px;margin:0 auto;padding:28px 24px 48px}
+.admin-action-card{display:flex;align-items:center;gap:20px;background:#fff;border:1px solid #e0e0e0;border-radius:18px;padding:24px;margin:24px 0}
+.admin-action-icon{width:54px;height:54px;flex:0 0 54px;border-radius:14px;background:#ecf0ff;color:#0066cc;display:grid;place-items:center}
+.admin-action-icon.warning{background:#fef3c7;color:#b45309}
+.admin-action-icon .material-symbols-outlined{font-size:28px}
+.admin-action-copy{min-width:0}.admin-action-kicker{display:block;color:#636366;font-size:11px;font-weight:700;letter-spacing:.08em;margin-bottom:7px}
+.admin-action-copy h2,.admin-action-panel h2{font-size:20px;font-weight:650;color:#1d1d1f;margin:0 0 6px}
+.admin-action-copy p,.admin-action-panel>p{color:#636366;margin:0}
+.admin-action-meta{display:flex;flex-wrap:wrap;gap:12px 24px;margin-top:14px;color:#636366;font-size:13px}
+.admin-action-meta b{color:#1d1d1f;font-weight:600}
+.admin-action-panel{background:#fff;border:1px solid #e0e0e0;border-radius:18px;padding:28px;margin-top:20px}
+.admin-action-buttons{display:flex;justify-content:flex-end;gap:12px;margin-top:28px}
+.admin-action-notice{display:flex;gap:12px;align-items:flex-start;padding:16px;border-radius:12px;margin-top:20px}
+.admin-action-notice.info{background:#ecf0ff;color:#00458e}.admin-action-notice.warning{background:#fef3c7;color:#78350f}
+.admin-action-notice p{margin:4px 0 0}
+.admin-password-fields{display:grid;grid-template-columns:1fr 1fr;gap:18px;margin-top:22px}
+.admin-password-fields label{display:block;font-size:14px;font-weight:600;color:#303032}
+.admin-password-input{display:flex;align-items:center;border:1px solid #d1d1d6;border-radius:10px;margin-top:8px;overflow:hidden;background:#fff}
+.admin-password-input:focus-within{border-color:#0066cc;box-shadow:0 0 0 3px #0066cc1a}
+.admin-password-input input{border:0!important;box-shadow:none!important;outline:0!important;width:100%;padding:12px 14px;font:inherit;font-weight:400}
+.admin-password-input button{padding:10px 13px;color:#636366;background:#fff}
+.admin-password-error{color:#ba1a1a;font-size:13px;margin-top:12px}
+@media(max-width:700px){.admin-action-page{padding:18px 14px 32px}.admin-action-card{align-items:flex-start;padding:18px;gap:14px}.admin-action-panel{padding:20px}.admin-password-fields{grid-template-columns:1fr}.admin-action-buttons{flex-direction:column-reverse}.admin-action-buttons>*{width:100%;justify-content:center}}

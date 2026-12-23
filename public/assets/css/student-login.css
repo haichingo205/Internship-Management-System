@@ -1,0 +1,18 @@
+.student-login-page { min-height: 100vh; }
+.student-login-shell { min-height: 100vh; }
+.student-login-card { box-shadow: 0 10px 35px rgba(29, 29, 31, .055); }
+.student-login-input { min-height: 48px; }
+.student-login-input[aria-invalid="true"] { border-color: #BB1713; }
+.field-error { min-height: 0; color: #BB1713; font-size: 12px; line-height: 1.4; }
+.login-feedback-error { color: #8F1713; background: #FFEDEA; border: 1px solid rgba(187, 23, 19, .12); }
+.login-feedback[hidden] { display: none; }
+@media (max-width: 639px) {
+  .student-login-shell { padding: 16px; }
+  .student-login-shell header { align-items: flex-start; }
+  .student-login-shell header p:first-child { font-size: 11px; }
+  .student-login-shell header p:last-child { font-size: 10px; }
+  .student-login-card { padding: 22px 18px; gap: 22px; }
+  .student-login-card h1 { font-size: 22px; line-height: 1.3; }
+  .student-login-shell main { padding-top: 28px; padding-bottom: 28px; }
+  .student-login-shell footer { padding-bottom: 4px; }
+}

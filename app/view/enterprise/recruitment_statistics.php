@@ -1,0 +1,25 @@
+<?php
+$k=$data['kpi'];$total=max(1,$k['total']);$fmt=static fn($n)=>number_format((int)$n);
+?>
+<div class="er-breadcrumb"><a href="<?=e(route_url('dn-tin-tuyen-dung'))?>">Trang chủ</a> › Thống kê › <b>Thống kê tuyển dụng</b></div>
+<div class="er-page-head"><div><h2>Thống kê tuyển dụng</h2><p class="er-muted">Tổng hợp tin tuyển dụng, hồ sơ ứng tuyển, phỏng vấn và tiếp nhận của doanh nghiệp.</p></div></div>
+<section class="er-card es-filter-card"><form method="get" class="er-filters es-filters"><input type="hidden" name="page" value="dn-thong-ke-tuyen-dung">
+<div class="er-field"><label>Năm học</label><select name="year"><option value="">Tất cả năm học</option><?php foreach($options['years'] as $o):?><option value="<?=e($o['MA_NAM_HOC'])?>" <?=$filters['year']===$o['MA_NAM_HOC']?'selected':''?>><?=e($o['TEN_NAM_HOC'])?></option><?php endforeach;?></select></div>
+<div class="er-field"><label>Đợt thực tập</label><select name="period"><option value="">Tất cả đợt</option><?php foreach($options['periods'] as $o):?><option value="<?=e($o['MA_DOT'])?>" <?=$filters['period']===$o['MA_DOT']?'selected':''?>><?=e($o['TEN_DOT'])?> · <?=e($o['HOC_KY'])?></option><?php endforeach;?></select></div>
+<div class="er-field"><label>Tin tuyển dụng</label><select name="post"><option value="">Tất cả tin</option><?php foreach($options['posts'] as $o):?><option value="<?=e($o['MA_TIN'])?>" <?=$filters['post']===$o['MA_TIN']?'selected':''?>><?=e($o['TIEU_DE'])?></option><?php endforeach;?></select></div>
+<div class="er-field"><label>Vị trí</label><select name="position"><option value="">Tất cả vị trí</option><?php foreach($options['positions'] as $o):?><option value="<?=e($o['MA_VI_TRI'])?>" <?=$filters['position']===$o['MA_VI_TRI']?'selected':''?>><?=e($o['TEN_VI_TRI'])?></option><?php endforeach;?></select></div>
+<div class="er-field"><label>Từ ngày đăng</label><input type="date" name="from" value="<?=e($filters['from'])?>"></div><div class="er-field"><label>Đến ngày đăng</label><input type="date" name="to" value="<?=e($filters['to'])?>"></div>
+<div class="es-filter-actions"><button class="er-btn" type="submit">Áp dụng</button><a class="er-btn" href="<?=e(route_url('dn-thong-ke-tuyen-dung'))?>">Đặt lại</a></div>
+</form></section>
+<section class="er-grid es-kpis">
+<?php foreach([['Tổng tin tuyển dụng',$k['total'],'work'],['Đang tuyển',$k['active'],'campaign'],['Đã đóng',$k['closed'],'lock'],['Hồ sơ ứng tuyển',$k['applications'],'description'],['Lượt lịch phỏng vấn',$k['interviews'],'event'],['Hồ sơ được tiếp nhận',$k['accepted'],'task_alt']] as $v):?><article class="er-card"><div class="er-kpi-icon"><span class="material-symbols-outlined"><?=e($v[2])?></span></div><div class="er-kpi-label"><?=e($v[0])?></div><div class="er-kpi-value"><?= $fmt($v[1])?></div></article><?php endforeach;?>
+</section>
+<div class="es-chart-grid">
+<section class="er-card"><div class="er-panel-title">Phân bố trạng thái tin tuyển dụng</div><?php if($k['total']):foreach($data['status'] as $s):$pct=round($s['value']/$k['total']*100,1);?><div class="es-bar-row"><div><b><?=e($s['label'])?></b><span><?=$fmt($s['value'])?> · <?=$pct?>%</span></div><div class="es-track"><i style="width:<?=$pct?>%"></i></div></div><?php endforeach;else:?><div class="es-empty">Chưa có tin tuyển dụng phù hợp bộ lọc.</div><?php endif;?></section>
+<section class="er-card"><div class="er-panel-title">Phễu tuyển dụng</div><p class="er-muted es-note">Các bước có đơn vị đếm khác nhau; lịch phỏng vấn không liên kết trực tiếp với mã tin trong database.</p><?php foreach($data['funnel'] as $s):?><div class="es-funnel-row"><span><?=e($s['label'])?></span><b><?=$fmt($s['value'])?></b></div><?php endforeach;?></section>
+</div>
+<section class="er-card es-table-card"><div class="er-panel-title">Chi tiết theo tin tuyển dụng <span class="er-muted">(<?=count($data['posts'])?> tin)</span></div><div class="er-table-wrap"><table class="er-table"><thead><tr><th>Mã tin</th><th>Tin tuyển dụng</th><th>Vị trí</th><th>Trạng thái</th><th>Hồ sơ</th><th>Tiếp nhận</th></tr></thead><tbody>
+<?php foreach($data['posts'] as $r):?><tr><td><?=e($r['MA_TIN'])?></td><td><b><?=e($r['TIEU_DE'])?></b></td><td><?=e($r['TEN_VI_TRI']??'—')?></td><td><span class="es-status <?=($r['TRANG_THAI']==='DANG_TUYEN'?'success':'neutral')?>"><?=e($r['TRANG_THAI']==='DANG_TUYEN'?'Đang tuyển':'Đã đóng')?></span></td><td><?=$fmt($r['SO_HO_SO'])?></td><td><?=$fmt($r['SO_TIEP_NHAN'])?></td></tr><?php endforeach;?>
+<?php if(!$data['posts']):?><tr><td colspan="6" class="es-empty">Không có tin tuyển dụng phù hợp.</td></tr><?php endif;?></tbody></table></div>
+</section>
+<section class="er-card es-footnote"><b>Lưu ý về cách tính</b><p>Phỏng vấn được tính theo số lịch trong <code>LICH_PHONG_VAN</code> của doanh nghiệp và chỉ lọc theo thời gian vì bảng này không có <code>MA_TIN</code>. “Sinh viên có lịch phỏng vấn” là số <code>MA_SV</code> duy nhất. Hồ sơ được tiếp nhận gồm các trạng thái <code>DA_TIEP_NHAN</code>, <code>DANG_THUC_TAP</code> và <code>HOAN_THANH</code>. Chỉ tiêu vị trí không cộng vào KPI vì danh mục vị trí có thể được nhiều tin dùng chung.</p></section>

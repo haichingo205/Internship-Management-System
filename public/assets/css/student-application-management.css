@@ -1,0 +1,236 @@
+/* Styles scoped to the Student Application Management module. */
+.application-heading {
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 1.25rem;
+}
+.application-eyebrow {
+  margin-bottom: .45rem;
+  color: #5C5E66;
+  font-size: .7rem;
+  font-weight: 700;
+  letter-spacing: .09em;
+}
+.application-primary-link {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: .5rem;
+  flex-shrink: 0;
+  min-height: 42px;
+  padding: .65rem 1.15rem;
+  border-radius: 999px;
+  background: #0066CC;
+  color: #fff;
+  font-size: .875rem;
+  font-weight: 600;
+  transition: background .15s ease, transform .15s ease;
+}
+.application-primary-link:hover { background: #0071E3; }
+.application-primary-link:active { transform: scale(.98); }
+.application-primary-link .material-symbols-outlined { font-size: 19px; }
+
+.application-capability-card,
+.application-info-card,
+.application-schema-card {
+  min-width: 0;
+  background: #fff;
+  border: 1px solid #E0E0E0;
+  border-radius: 16px;
+}
+.application-capability-card {
+  display: flex;
+  align-items: flex-start;
+  gap: 1.15rem;
+  padding: clamp(1.1rem, 3vw, 1.75rem);
+  border-color: #F0D7A8;
+  background: linear-gradient(135deg, #FFFCF6 0%, #fff 72%);
+}
+.application-capability-icon {
+  display: grid;
+  place-items: center;
+  width: 48px;
+  height: 48px;
+  flex: 0 0 48px;
+  border-radius: 14px;
+  color: #8A4B08;
+  background: #FFF0D6;
+}
+.application-capability-icon .material-symbols-outlined { font-size: 25px; }
+.application-capability-content { min-width: 0; }
+.application-status-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: .45rem;
+  max-width: 100%;
+  padding: .32rem .65rem;
+  border-radius: 999px;
+  color: #7A4308;
+  background: #FFF0D6;
+  font-size: .72rem;
+  font-weight: 650;
+}
+.application-status-dot {
+  width: 7px;
+  height: 7px;
+  flex: 0 0 7px;
+  border-radius: 50%;
+  background: #C47A17;
+}
+.application-capability-content h3 {
+  margin-top: .8rem;
+  color: #1D1D1F;
+  font-size: 1.2rem;
+  line-height: 1.45;
+  font-weight: 650;
+}
+.application-capability-content p {
+  margin-top: .55rem;
+  max-width: 900px;
+  color: #5C5E66;
+  font-size: .92rem;
+  line-height: 1.7;
+}
+.application-capability-content .application-capability-emphasis {
+  padding-left: .8rem;
+  border-left: 3px solid #E6B75F;
+  color: #6D4B1E;
+}
+
+.application-info-card {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: .85rem;
+  padding: 1.25rem;
+}
+.application-info-heading {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: .55rem;
+  width: 100%;
+}
+.application-info-heading > .material-symbols-outlined {
+  display: grid;
+  place-items: center;
+  width: 36px;
+  height: 36px;
+  border-radius: 10px;
+  color: #0066CC;
+  background: #ECF0FF;
+}
+.application-info-heading h3 {
+  flex: 1 1 170px;
+  color: #1D1D1F;
+  font-size: 1rem;
+  font-weight: 650;
+}
+.application-supported-tag,
+.application-missing-tag {
+  padding: .25rem .55rem;
+  border-radius: 999px;
+  font-size: .68rem;
+  font-weight: 650;
+}
+.application-supported-tag { color: #006E2A; background: #E6F6E9; }
+.application-missing-tag { color: #8A4B08; background: #FFF0D6; }
+.application-info-card > p {
+  color: #5C5E66;
+  font-size: .875rem;
+  line-height: 1.7;
+}
+.application-info-card code,
+.application-schema-card code {
+  padding: .08rem .28rem;
+  border-radius: 4px;
+  background: #F5F5F7;
+  color: #30323A;
+  font-size: .82em;
+}
+.application-text-link {
+  display: inline-flex;
+  align-items: center;
+  gap: .35rem;
+  margin-top: auto;
+  color: #0066CC;
+  font-size: .85rem;
+  font-weight: 650;
+}
+.application-text-link:hover { text-decoration: underline; }
+.application-text-link .material-symbols-outlined { font-size: 18px; }
+
+.application-schema-card { padding: clamp(1rem, 2.5vw, 1.5rem); }
+.application-schema-title {
+  display: flex;
+  align-items: flex-start;
+  gap: .75rem;
+  padding-bottom: 1rem;
+  border-bottom: 1px solid #F0F0F0;
+}
+.application-schema-title > .material-symbols-outlined {
+  color: #0066CC;
+  font-size: 23px;
+}
+.application-schema-title h3 {
+  color: #1D1D1F;
+  font-size: 1rem;
+  font-weight: 650;
+}
+.application-schema-title p {
+  margin-top: .25rem;
+  color: #7A7A7A;
+  font-size: .8rem;
+  line-height: 1.55;
+}
+.application-schema-list { display: flex; flex-direction: column; }
+.application-schema-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  padding: .9rem 0;
+  border-bottom: 1px solid #F0F0F0;
+}
+.application-schema-row > div { min-width: 0; }
+.application-schema-row strong { color: #30323A; font-size: .86rem; }
+.application-schema-row p {
+  margin-top: .2rem;
+  color: #7A7A7A;
+  font-size: .8rem;
+  line-height: 1.55;
+}
+.application-schema-state {
+  flex: 0 0 auto;
+  padding: .25rem .55rem;
+  border-radius: 999px;
+  font-size: .7rem;
+  font-weight: 650;
+}
+.application-schema-state.is-available { color: #006E2A; background: #E6F6E9; }
+.application-schema-state.is-partial { color: #005CBA; background: #ECF0FF; }
+.application-schema-state.is-missing { color: #8A4B08; background: #FFF0D6; }
+.application-schema-note {
+  margin-top: 1rem;
+  padding: .8rem .9rem;
+  border-radius: 10px;
+  background: #F5F5F7;
+  color: #5C5E66;
+  font-size: .8rem;
+  line-height: 1.65;
+}
+
+@media (max-width: 720px) {
+  .application-heading { align-items: stretch; flex-direction: column; }
+  .application-primary-link { align-self: flex-start; }
+  .application-capability-card { gap: .8rem; }
+  .application-capability-icon { width: 40px; height: 40px; flex-basis: 40px; }
+  .application-status-pill { border-radius: 10px; }
+  .application-schema-row { align-items: flex-start; }
+}
+@media (max-width: 420px) {
+  .application-capability-card { flex-direction: column; }
+  .application-info-heading h3 { flex-basis: 100%; }
+  .application-schema-row { flex-direction: column; gap: .5rem; }
+}

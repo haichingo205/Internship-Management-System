@@ -1,0 +1,66 @@
+/* Chi tiết cơ hội thực tập — phạm vi style riêng, không tác động các trang khác. */
+.opportunity-detail-page {
+  min-width: 0;
+  width: 100%;
+}
+.opportunity-detail-page *,
+.opportunity-detail-page *::before,
+.opportunity-detail-page *::after {
+  box-sizing: border-box;
+}
+.opportunity-detail-hero,
+.opportunity-detail-card,
+.opportunity-detail-action {
+  min-width: 0;
+  box-shadow: 0 1px 2px rgba(29, 29, 31, 0.025);
+}
+.opportunity-detail-avatar {
+  letter-spacing: -0.04em;
+  font-weight: 650;
+}
+.opportunity-detail-hero-stats {
+  min-width: min(100%, 340px);
+}
+.opportunity-detail-prose {
+  line-height: 1.8;
+  overflow-wrap: anywhere;
+}
+.opportunity-detail-list li {
+  min-width: 0;
+}
+.opportunity-detail-list li span:last-child,
+.opportunity-detail-contact {
+  overflow-wrap: anywhere;
+  word-break: break-word;
+}
+.opportunity-detail-contact {
+  display: inline-block;
+}
+.opportunity-detail-action {
+  position: sticky;
+  top: 84px;
+}
+.opportunity-detail-page a:focus-visible,
+.opportunity-detail-page button:focus-visible {
+  outline: 2px solid #0066CC;
+  outline-offset: 3px;
+}
+@media (max-width: 1023px) {
+  .opportunity-detail-action {
+    position: static;
+  }
+}
+@media (max-width: 639px) {
+  .opportunity-detail-hero {
+    padding: 16px;
+  }
+  .opportunity-detail-hero-stats {
+    min-width: 0;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .opportunity-detail-page * {
+    scroll-behavior: auto !important;
+    transition-duration: 0.01ms !important;
+  }
+}

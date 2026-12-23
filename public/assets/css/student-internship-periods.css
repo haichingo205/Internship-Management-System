@@ -1,0 +1,4 @@
+/* Các tinh chỉnh riêng cho trang Đợt thực tập; kế thừa design token từ app.css. */
+.period-card { min-width: 0; }
+.period-card h3, .period-card p { overflow-wrap: anywhere; }
+@media (max-width: 640px) { .period-filter-actions { width: 100%; } }

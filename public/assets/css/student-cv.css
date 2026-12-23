@@ -1,0 +1,8 @@
+/* Các tinh chỉnh chỉ áp dụng cho trang Quản lý CV. */
+#cv-dropzone { min-height: 210px; }
+#cv-dropzone:focus-within { outline: 2px solid #0066CC; outline-offset: 2px; }
+#delete-cv-dialog::backdrop { background: rgb(29 29 31 / 40%); }
+@media (max-width: 640px) {
+  #cv-dropzone { padding: 1.5rem 1rem; }
+  #cv-upload-form button[type="submit"] { width: 100%; }
+}
